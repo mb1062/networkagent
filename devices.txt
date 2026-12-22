@@ -3,8 +3,10 @@
 # Format: hostname,management_ip,platform,role
 # platform examples: ios, ios-xe, nx-os, ios-xr
 # Use nx-os for Nexus switches and ios-xe for Catalyst switches.
-# Use ruckus-icx for Ruckus ICX switches, ruckus-smartzone, ruckus-zonedirector, or ruckus-unleashed for Ruckus wireless.
+# Use ruckus-icx for Ruckus ICX switches, and ruckus-ap for Ruckus access points.
+# Use ruckus-smartzone, ruckus-zonedirector, or ruckus-unleashed for Ruckus wireless controllers.
 # Use brocade-fos for Brocade Fabric OS switches and brocade-nos for Brocade Network OS switches.
+# Use versa-vos for Versa SD-WAN branch, hub, or controller devices.
 #
 # core-sw1,10.0.0.1,ios-xe,core
 # access-sw1,10.0.0.11,ios-xe,access
@@ -16,3 +18,5 @@
 # unleashed-1,10.0.0.43,ruckus-unleashed,wireless
 # brocade-1,10.0.0.51,brocade-fos,san
 # vdx-1,10.0.0.52,brocade-nos,datacenter
+# ap-1,10.0.0.61,ruckus-ap,wireless
+# versa-br1,10.0.0.71,versa-vos,sdwan

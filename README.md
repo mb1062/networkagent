@@ -1,27 +1,31 @@
 # Network Read-Only Agent
 
-VS Code custom agent for first-level and second-level checks on Cisco, Ruckus, and Brocade devices. It asks for a username and password on every device query, looks up the matching public command reference, and runs display-only checks.
+VS Code custom agent for first-level and second-level checks on Cisco, Ruckus, Brocade, and Versa SD-WAN devices. It asks for a username and password on every device query, looks up the matching public command reference, and runs display-only checks.
 
 Supported platforms:
 
 - Cisco IOS, IOS XE, NX-OS, and IOS XR, including Catalyst and Nexus
 - Ruckus ICX FastIron switches, including former Brocade ICX
+- Ruckus access points
 - Ruckus SmartZone, ZoneDirector, and Unleashed
 - Brocade Fabric OS and Network OS
+- Versa SD-WAN VOS branch, hub, and controller devices
 
-The agent file is [`.github/agents/network-readonly.agent.md`](.github/agents/network-readonly.agent.md). Ruckus and Brocade command sets are in [`vendor-readonly-checks.md`](vendor-readonly-checks.md).
+The agent file is [`.github/agents/network-readonly.agent.md`](.github/agents/network-readonly.agent.md). Ruckus, Brocade, and Versa command sets are in [`vendor-readonly-checks.md`](vendor-readonly-checks.md).
 
 ## What it answers
 
 - Software version and uptime
 - CDP, LLDP, and FDP neighbors on Ethernet devices
+- Ruckus AP firmware, uptime, Ethernet ports, radios, clients, and controller connection
+- Versa interface, tunnel, SLA, and SD-WAN site state
 - Fabric OS port, fabric, and name-server state on Brocade SAN switches
 - Interface or FC port state, errors, and utilization
-- "Network is down" checks: reachability, reload, down ports, missing neighbors, port-channel, vPC, spanning tree, AP state, and fabric membership
-- "Network is slow" checks: rates, load, errors, duplex, CPU, memory, optics, and QoS drops
+- "Network is down" checks: reachability, reload, down ports, missing neighbors, port-channel, vPC, spanning tree, AP state, SD-WAN path state, and fabric membership
+- "Network is slow" checks: rates, load, errors, duplex, CPU, memory, optics, radio stats, SLA metrics, and QoS drops
 - A full read-only snapshot across every device in `devices.txt`
 - Any additional display-only command documented for that platform on the vendor's public command-reference pages
-- Public Cisco, Ruckus, Broadcom, and other vendor advisory pages for the versions it observed
+- Public Cisco, Ruckus, Broadcom, Versa, and other vendor advisory pages for the versions it observed
 
 It does not change configuration, clear counters, start tests, reload devices, or store credentials. It also skips displays that print passwords, keys, communities, or wireless PSKs.
 
@@ -31,11 +35,13 @@ It does not change configuration, clear counters, start tests, reload devices, o
    - Workspace: `.github/agents/network-readonly.agent.md`
    - User: `~/.copilot/agents/network-readonly.agent.md`
 2. Open Chat and select **Network Read-Only** from the agents dropdown.
-3. Add your devices to `devices.txt`. Keep usernames and passwords out of that file. Use the platform names in that file, such as `nx-os`, `ios-xe`, `ruckus-icx`, `ruckus-smartzone`, and `brocade-fos`.
+3. Add your devices to `devices.txt`. Keep usernames and passwords out of that file. Use the platform names in that file, such as `nx-os`, `ios-xe`, `ruckus-icx`, `ruckus-ap`, `ruckus-smartzone`, `brocade-fos`, and `versa-vos`.
 4. Ask a question, for example:
    - `Run all read-only checks on all devices`
    - `Show version and uptime on core-sw1`
    - `Show CDP, LLDP, and FDP neighbors on all Ruckus ICX switches`
+   - `Check firmware, uptime, and controller state on all Ruckus access points`
+   - `Check Versa WAN interfaces and SLA state on versa-br1`
    - `Check Brocade SAN ports and fabric membership on brocade-1`
    - `The network is down for VLAN 20. Check the access and core path`
    - `The network is slow on access-sw1. Check utilization and errors`
@@ -55,6 +61,6 @@ Typing a password into chat can leave it in chat history. Prefer the terminal pa
 | File | Purpose |
 | --- | --- |
 | `.github/agents/network-readonly.agent.md` | Custom agent prompt for VS Code |
-| `vendor-readonly-checks.md` | Ruckus and Brocade display-only command sets |
+| `vendor-readonly-checks.md` | Ruckus, Brocade, and Versa display-only command sets |
 | `devices.txt` | Hostname inventory with no secrets |
 | `README.md` | How to use the agent |
