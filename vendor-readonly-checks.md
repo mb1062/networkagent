@@ -269,6 +269,18 @@ Public references:
 - https://docs.versa-networks.com/Secure_SD-WAN/01_Configuration_from_Director/Common_Configuration/Understand_SD-WAN_Interface_Numbering
 - https://docs.versa-networks.com/
 
+## Six-hour log checks
+
+Use these display commands for `/device-health`. Read the device clock first. Keep only critical entries from the last 6 hours.
+
+- Ruckus FastIron: `show clock`, then `show logging`. Critical levels are M, A, C, and E.
+- Ruckus access point: `get syslog log`.
+- Ruckus SmartZone: `show alarm` and `show event`.
+- Ruckus ZoneDirector or Unleashed: `show alarm` and `show events-activities`.
+- Brocade Fabric OS: `date` with no arguments, then `errshow -t <YYYY/MM/DD-HH:MM:SS>`. Treat ERROR and CRITICAL as critical. Never pass a new date to `date`.
+- Brocade Network OS: `show clock`, then `show logging raslog`.
+- Versa: `date` with no arguments at the shell prompt, then `cli`, then `show alarms last-n 100`. Keep down, failure, and critical alarms from the last 6 hours.
+
 ## Advisories
 
 - Ruckus: https://support.ruckuswireless.com/security_bulletins
