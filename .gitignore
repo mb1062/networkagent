@@ -1,0 +1,4 @@
+# Local command output can contain operational data. Keep it out of git.
+*.log
+captures/
+.DS_Store

@@ -1,0 +1,8 @@
+# Read-only device inventory. Hostnames and management addresses only.
+# Never put a username, password, enable secret, or SNMP community in this file.
+# Format: hostname,management_ip,platform,role
+# platform examples: ios, ios-xe, nx-os, ios-xr
+#
+# core-sw1,10.0.0.1,ios-xe,core
+# access-sw1,10.0.0.11,ios-xe,access
+# wan-rtr1,10.0.0.2,ios-xe,wan
